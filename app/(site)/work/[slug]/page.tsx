@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, getProjectSlugs } from '@/lib/projects';
-import CaseStudyContent from './CaseStudyContent';
+import CaseView from '@/components/site/work/CaseView';
+import { getProduct } from '@/lib/site/showcase';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -45,7 +46,9 @@ export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
-  if (!project) {
+  const product = getProduct(slug);
+
+  if (!project || !product) {
     notFound();
   }
 
@@ -79,7 +82,7 @@ export default async function CaseStudyPage({ params }: Props) {
           __html: JSON.stringify(workSchema),
         }}
       />
-      <CaseStudyContent project={project} />
+      <CaseView product={product} />
     </>
   );
 }

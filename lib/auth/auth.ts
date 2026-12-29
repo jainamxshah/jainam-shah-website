@@ -2,15 +2,7 @@ import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 // import { compare } from 'bcryptjs'; // Uncomment when using database auth
 import type { NextAuthConfig } from 'next-auth';
-
-// For development/demo: use environment variables or mock credentials
-// In production, use database authentication
-const MOCK_ADMIN = {
-  id: '1',
-  email: process.env.ADMIN_EMAIL || 'admin@jainamshah.com',
-  password: process.env.ADMIN_PASSWORD || 'admin123',
-  name: 'Jainam Shah',
-};
+import { isAdmin } from './admin';
 
 export const authConfig: NextAuthConfig = {
   providers: [
@@ -29,13 +21,8 @@ export const authConfig: NextAuthConfig = {
         const password = credentials.password as string;
 
         try {
-          // For development: check against mock admin
-          if (email === MOCK_ADMIN.email && password === MOCK_ADMIN.password) {
-            return {
-              id: MOCK_ADMIN.id,
-              email: MOCK_ADMIN.email,
-              name: MOCK_ADMIN.name,
-            };
+          if (isAdmin(email, password, process.env)) {
+            return { id: '1', email, name: 'Jainam Shah' };
           }
 
           // TODO: In production, check against database

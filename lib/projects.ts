@@ -68,7 +68,7 @@ export const projects: Project[] = [
     impactSummary: 'Designed an agentic AI identity with zero context loss across sessions.',
     year: '2024',
     role: 'Founder & Lead Engineer',
-    tags: ['Agentic AI', 'Voice', 'Vision', 'Persistance'],
+    tags: ['Agentic AI', 'Voice', 'Vision', 'Persistence'],
     techStack: ['GPT-4', 'Whisper', 'ElevenLabs', 'Computer Vision'],
     identityTag: 'Agentic Identity',
     workPageVisualUrl: '/images/natasha.png',

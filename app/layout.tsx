@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Toaster } from 'sonner';
 import { Analytics } from '@vercel/analytics/react';
-import LenisProvider from '@/components/providers/LenisProvider';
 import '@/styles/globals.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jainamshah.studio';
@@ -138,9 +137,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-background text-foreground font-neue antialiased">
-        <LenisProvider>
-          {children}
-        </LenisProvider>
+        {children}
         <Toaster position="top-right" richColors />
         <Analytics />
       </body>

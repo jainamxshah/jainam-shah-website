@@ -1,31 +1,14 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
-
-interface ContactFormData {
-  name: string;
-  email: string;
-  message: string;
-}
+import { buildContactEmail, contactError, type ContactFormData } from '@/lib/site/contact-email';
 
 export async function POST(request: Request) {
   try {
     const body: ContactFormData = await request.json();
 
-    // Validate required fields
-    if (!body.name || !body.email || !body.message) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
-      return NextResponse.json(
-        { error: 'Invalid email format' },
-        { status: 400 }
-      );
+    const invalid = contactError(body);
+    if (invalid) {
+      return NextResponse.json({ error: invalid }, { status: 400 });
     }
 
     // Initialize Resend
@@ -38,14 +21,7 @@ export async function POST(request: Request) {
     const { data, error: resendError } = await resend.emails.send({
       from: 'Contact Form <onboarding@resend.dev>',
       to: ['jainams471@gmail.com'],
-      subject: `New Contact from ${body.name}`,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${body.name}</p>
-        <p><strong>Email:</strong> ${body.email}</p>
-        <h3>Message:</h3>
-        <p>${body.message}</p>
-      `,
+      ...buildContactEmail(body),
     });
 
     if (resendError) {
