@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import { getAllArticles } from '@/lib/articles';
-import InsightsContent from './InsightsContent';
+import NotesGrid from '@/components/site/notes/NotesGrid';
+import SplitHeading from '@/components/site/SplitHeading';
+import { getNotes } from '@/lib/site/notes';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jainamshah.studio';
 
@@ -55,7 +57,19 @@ export default function InsightsPage() {
           __html: JSON.stringify(blogSchema),
         }}
       />
-      <InsightsContent articles={articles} />
+      <section className="wrap top" style={{ paddingBottom: 120 }}>
+        <SplitHeading
+          as="h1"
+          className="h1"
+          style={{ maxWidth: '13ch' }}
+          text="What I learned while shipping."
+        />
+        <p className="lead" data-r="" style={{ marginTop: 20 }}>
+          Five notes on what holds up after the demo: building AI that survives production, getting
+          found, and launching.
+        </p>
+        <NotesGrid notes={getNotes()} />
+      </section>
     </>
   );
 }

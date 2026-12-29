@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import { getAllProjects } from '@/lib/projects';
-import WorkPageContent from './WorkPageContent';
+import SplitHeading from '@/components/site/SplitHeading';
+import WorkStack from '@/components/site/work/WorkStack';
+import { products } from '@/lib/site/showcase';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jainamshah.studio';
 
@@ -53,7 +55,19 @@ export default function WorkPage() {
           __html: JSON.stringify(collectionSchema),
         }}
       />
-      <WorkPageContent projects={projects} />
+      <section className="wrap top" style={{ paddingBottom: 110 }}>
+        <SplitHeading
+          as="h1"
+          className="h1"
+          style={{ maxWidth: '12ch' }}
+          text="Five products, built end to end."
+        />
+        <p className="lead" data-r="" style={{ marginTop: 20 }}>
+          Each one started with a problem people were already paying to live with. I took each from the
+          first interview to a product in use.
+        </p>
+        <WorkStack products={products} />
+      </section>
     </>
   );
 }

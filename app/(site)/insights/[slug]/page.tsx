@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArticleBySlug, getArticleSlugs } from '@/lib/articles';
-import ArticleContent from '@/components/insights/ArticleContent';
+import NoteView from '@/components/site/notes/NoteView';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -85,7 +85,7 @@ export default async function ArticlePage({ params }: Props) {
           __html: JSON.stringify(blogPostSchema),
         }}
       />
-      <ArticleContent article={article} />;
+      <NoteView slug={article.slug} content={article.content} />
     </>
   );
 }

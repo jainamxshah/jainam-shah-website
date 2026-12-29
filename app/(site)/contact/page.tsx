@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import ContactContent from './ContactContent';
+import ContactView from '@/components/site/contact/ContactView';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jainamshah.studio';
 
@@ -40,7 +40,7 @@ export default function ContactPage() {
           __html: JSON.stringify(contactSchema),
         }}
       />
-      <ContactContent />
+      <ContactView />
     </>
   );
 }

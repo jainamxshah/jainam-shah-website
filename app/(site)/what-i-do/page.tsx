@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import WhatIDoContent from './WhatIDoContent';
+import AboutView from '@/components/site/about/AboutView';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jainamshah.studio';
 
@@ -55,7 +55,7 @@ export default function WhatIDoPage() {
           __html: JSON.stringify([aboutSchema, serviceSchema]),
         }}
       />
-      <WhatIDoContent />
+      <AboutView />
     </>
   );
 }
