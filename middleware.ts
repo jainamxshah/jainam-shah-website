@@ -1,7 +1,7 @@
 import { auth } from '@/lib/auth/auth';
 
 export default auth((req) => {
-  const isLoggedIn = !!req.auth;
+  const isLoggedIn = !!req.auth?.user;
   const isOnAdmin = req.nextUrl.pathname.startsWith('/admin');
   const isOnLogin = req.nextUrl.pathname === '/admin/login';
   const isOnApi = req.nextUrl.pathname.startsWith('/api');

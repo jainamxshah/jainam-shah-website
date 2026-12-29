@@ -5,8 +5,10 @@ const prisma = new PrismaClient();
 
 async function main() {
   // Create admin user
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@jainamshah.com';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  const { ADMIN_EMAIL: adminEmail, ADMIN_PASSWORD: adminPassword } = process.env;
+  if (!adminEmail || !adminPassword) {
+    throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD before seeding.');
+  }
 
   const hashedPassword = await hash(adminPassword, 12);
 

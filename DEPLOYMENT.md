@@ -164,8 +164,10 @@ Create a script that runs migrations during build (not recommended for productio
 After migrations, seed your admin user:
 
 ```bash
-# Set your production DATABASE_URL temporarily
+# Set these temporarily; the script stops if the admin values are missing
 export DATABASE_URL="your-production-database-url"
+export ADMIN_EMAIL="your-admin-email"
+export ADMIN_PASSWORD="your-admin-password"
 
 # Run seed script
 npm run seed
@@ -352,7 +354,7 @@ Consider adding:
 
 1. Verify `NEXTAUTH_SECRET` is set
 2. Check `NEXTAUTH_URL` matches your domain
-3. Ensure admin user exists in database
+3. Check `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set; login is refused without them
 4. Check NextAuth configuration
 
 ### Images Not Loading
@@ -371,7 +373,7 @@ Before deploying, ensure you have:
 - [ ] `NEXTAUTH_SECRET` - Generated secret key (32+ characters)
 - [ ] `NEXTAUTH_URL` - Your deployment URL
 - [ ] `ADMIN_EMAIL` - Admin login email
-- [ ] `ADMIN_PASSWORD` - Admin login password (hashed in database)
+- [ ] `ADMIN_PASSWORD` - Admin login password
 
 ---
 
