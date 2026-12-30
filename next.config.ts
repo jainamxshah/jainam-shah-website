@@ -64,6 +64,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // The prototype demos stay out of search results
+      {
+        source: '/demos/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
       // Cache static assets
       {
         source: '/fonts/(.*)',
