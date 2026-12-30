@@ -58,7 +58,7 @@ export const prototypes: Prototype[] = [
       ],
       [
         'The idea',
-        'Ask for each measurement with a picture, and question the ones that look wrong. Then plan backwards from the event, so a late order shows up while there is still time to fix it.',
+        'Ask for each measurement with a picture, and question the ones that look wrong. Then work back from the event to a ship date, so a late order shows up while there is still time to fix it.',
       ],
       [
         'How it works',
@@ -69,7 +69,7 @@ export const prototypes: Prototype[] = [
       'Customer sends measurements',
       'Odd numbers are questioned',
       'Customer approves the order',
-      'Work is planned back from the event',
+      'Work is checked against the ship date',
     ],
     tries: [
       'Send Priya’s measurements and type 200 inches for the waist.',
@@ -91,7 +91,7 @@ export const prototypes: Prototype[] = [
         'naapa',
         'production',
         'Production plan in Naapa. Each row is one person, with their jobs laid out across the coming weeks.',
-        'Each person’s work, planned back from the date it has to ship.'
+        'Each person’s work for the coming weeks, checked against the ship dates.'
       ),
       shot(
         'naapa',
@@ -196,7 +196,7 @@ export const prototypes: Prototype[] = [
       'The history records it',
     ],
     tries: [
-      'Send the same refund twice, and see that it runs once.',
+      'Ask for a ₹300 refund and a ₹2,400 one, and see which has to wait.',
       'Change the amount while the approval waits.',
       'Let the agent read a poisoned web page, then ask for a refund.',
     ],
@@ -236,7 +236,7 @@ export const prototypes: Prototype[] = [
     role,
     tags: ['System design', 'Ticketing', 'Payments'],
     stack,
-    quote: 'Everyone who comes before opening time gets a random place. Being first by a second wins nothing.',
+    quote: 'Everyone on the list when it closes gets a random place. Being first by a second wins nothing.',
     story: [
       [
         'The problem',
@@ -248,10 +248,10 @@ export const prototypes: Prototype[] = [
       ],
       [
         'How it works',
-        'You can buy a ticket, run the sale as the organiser or scan tickets at the gate. All three work on the same event, so a slow payment on one side slows the line on the other.',
+        'You can buy a ticket, run the sale as the organiser or scan tickets at the gate. Each part opens on its own sample event.',
       ],
     ],
-    flow: ['Everyone gets a random place', 'A few enter at a time', 'Seats are held, then paid', 'Each ticket scans once'],
+    flow: ['Everyone on the list gets a random place', 'A few enter at a time', 'Seats are held, then paid', 'Each ticket scans once'],
     tries: [
       'Join a draw, get your place and buy two seats.',
       'Slow the payments down and watch the line adjust.',
@@ -317,7 +317,7 @@ export const prototypes: Prototype[] = [
     tries: [
       'Open Nora’s letter and fix the quote that does not match its page.',
       'Read Omar’s case, where the rejection looks supported.',
-      'Settle the two dates in Daniel’s papers and see the deadline change.',
+      'Open Daniel’s deadline, settle the two dates and see it change.',
     ],
     works:
       'The quote check, the deadline sums and the three answers follow rules that run in your browser.',
