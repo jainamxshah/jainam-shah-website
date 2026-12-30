@@ -148,3 +148,15 @@ test('text from the address bar, typed or saved is shown as text, never as marku
     assert.ok(!out.includes('<img src=x'), `${slug}, ${what}`);
   }
 });
+
+// The header rule matches the address as spelled, so /%64emos/ gets the page without it
+test('every demo page carries the policy and noindex itself, ahead of anything that loads', async () => {
+  const policy = (await demoHeaders()).get('Content-Security-Policy');
+  for (const slug of slugs) {
+    const html = read(join(folder(slug), 'index.html'));
+    const before = html.slice(0, html.search(/<(script|link|style)\b/));
+    const meta = before.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/);
+    assert.equal(meta?.[1], policy, slug);
+    assert.ok(before.includes('<meta name="robots" content="noindex">'), `${slug}: noindex`);
+  }
+});
