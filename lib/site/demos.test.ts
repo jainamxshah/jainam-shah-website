@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { createContext, runInContext } from 'node:vm';
 import nextConfig from '../../next.config';
 
 const slugs = ['naapa', 'clinivani', 'dwarpala', 'fairgate', 'claivo'];
@@ -52,8 +54,97 @@ test('no product web address', () => {
   for (const file of files) assert.doesNotMatch(read(file), address, file);
 });
 
-test('demos are kept out of search results', async () => {
+const demoHeaders = async () => {
   const rules = await nextConfig.headers!();
   const demos = rules.find((rule) => rule.source === '/demos/:path*');
-  assert.deepEqual(demos?.headers, [{ key: 'X-Robots-Tag', value: 'noindex' }]);
+  return new Map(demos?.headers.map((h) => [h.key, h.value]));
+};
+
+test('demos are kept out of search results', async () => {
+  assert.equal((await demoHeaders()).get('X-Robots-Tag'), 'noindex');
+});
+
+test('the demo script policy allows each inline script by its hash and nothing looser', async () => {
+  const policy = (await demoHeaders()).get('Content-Security-Policy') ?? '';
+  const scriptSrc = policy.match(/script-src ([^;]+)/)?.[1] ?? '';
+  assert.ok(scriptSrc.startsWith("'self'"), scriptSrc);
+  assert.doesNotMatch(scriptSrc, /unsafe|\*|https?:|data:|blob:/);
+  for (const slug of slugs) {
+    const html = read(join(folder(slug), 'index.html'));
+    for (const [, inline] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      const hash = createHash('sha256').update(inline).digest('base64');
+      assert.ok(scriptSrc.includes(`'sha256-${hash}'`), `${slug}: ${inline}`);
+    }
+  }
+});
+
+test('no demo relies on an inline event handler', () => {
+  for (const slug of slugs) {
+    assert.doesNotMatch(scripts(slug), /<[a-z][^<>]*\son[a-z]+\s*=/i, slug);
+  }
+});
+
+// Runs a demo's own scripts against a page that does nothing, so a screen can be built as text.
+function screen(slug: string, expression: string): string {
+  const nothing: () => void = new Proxy(function () {}, {
+    get: (_, key) =>
+      key === Symbol.toPrimitive ? () => '' : key === 'forEach' ? () => {} : nothing,
+    set: () => true,
+    apply: () => nothing,
+  });
+  const context = createContext({
+    document: {
+      querySelector: () => nothing,
+      querySelectorAll: () => [],
+      getElementById: () => null,
+      addEventListener() {},
+      body: nothing,
+      documentElement: nothing,
+    },
+    window: { addEventListener() {}, scrollTo() {}, matchMedia: () => nothing },
+    location: { hash: '#/start' },
+    localStorage: { getItem: () => null, setItem() {} },
+    navigator: {},
+    console,
+    setTimeout() {},
+    clearTimeout() {},
+    setInterval() {},
+  });
+  const html = read(join(folder(slug), 'index.html'));
+  const code = [...html.matchAll(/<script src="([\w-]+\.js)"/g)]
+    .map((m) => read(join(folder(slug), m[1])))
+    .join('\n');
+  return runInContext(`${code}\n${expression}`, context);
+}
+
+test('text from the address bar, typed or saved is shown as text, never as markup', () => {
+  const value = JSON.stringify('"><img src=x onerror=p()>');
+  const cases: [string, string, string][] = [
+    ['dwarpala', 'the activity address', `S = seed(); val(ROUTES['a/activity'](${value}).body)`],
+    [
+      'dwarpala',
+      'a tool server name',
+      `S = seed(); S.servers[0].n = ${value}; val(ROUTES['a/data']().body)`,
+    ],
+    [
+      'dwarpala',
+      'a member name',
+      `S = seed(); S.members.forEach(m => { m.n = ${value}; m.state = 'active'; }); val(ROUTES['a/settings']('team').body)`,
+    ],
+    [
+      'naapa',
+      'a step name',
+      `S.templates.lehenga.steps[0][0] = ${value}; val(ROUTES['b/templates']('lehenga').body)`,
+    ],
+    [
+      'naapa',
+      'a customer name',
+      `const o = S.orders.find(x => x.status === 'Waiting for approval'); S.cust = o.id; customer(o.cust).name = ${value}; val(ROUTES['c/approve']().body)`,
+    ],
+  ];
+  for (const [slug, what, expression] of cases) {
+    const out = screen(slug, expression);
+    assert.ok(out.includes('&lt;img src=x'), `${slug}, ${what}: the value is on the screen`);
+    assert.ok(!out.includes('<img src=x'), `${slug}, ${what}`);
+  }
 });
