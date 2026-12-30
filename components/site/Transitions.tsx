@@ -10,7 +10,8 @@ const FALLBACK_MS = 1500;
 
 const caseSlug = (path: string) => /^\/work\/([^/]+)$/.exec(path)?.[1];
 const find = (selector: string) => document.querySelector<HTMLElement>(`.site ${selector}`);
-const cardOf = (slug: string) => find(`.wcard2:not([hidden])[href="/work/${slug}"]`);
+const cardOf = (slug: string) =>
+  find(`:is(.wcard2:not([hidden]), .pcard)[href="/work/${slug}"]`);
 
 // The window that should grow into the case page: the one inside the clicked card,
 // or on home the one in front of the carousel.

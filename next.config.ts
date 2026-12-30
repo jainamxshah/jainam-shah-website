@@ -64,6 +64,25 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // The prototype demos stay out of search results. They share an origin with /admin, so the
+      // policy stops injected markup from running a script; a changed inline script needs its hash
+      {
+        source: '/demos/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex' },
+          {
+            key: 'Content-Security-Policy',
+            value: [
+              "script-src 'self' 'sha256-BoYdILVZAmAQfhxvCgsBo5rtKe9f5WOaIkiGVKr7Y94='",
+              "object-src 'none'",
+              "base-uri 'none'",
+              "connect-src 'none'",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              'font-src https://fonts.gstatic.com',
+            ].join('; '),
+          },
+        ],
+      },
       // Cache static assets
       {
         source: '/fonts/(.*)',

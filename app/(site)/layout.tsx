@@ -5,6 +5,7 @@ import MemoryTracker from '@/components/site/MemoryTracker';
 import Nav from '@/components/site/Nav';
 import Transitions from '@/components/site/Transitions';
 import { getNotes } from '@/lib/site/notes';
+import { prototypes } from '@/lib/site/prototypes';
 import { accent, products } from '@/lib/site/showcase';
 import './site.css';
 
@@ -32,7 +33,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Transitions />
       <MemoryTracker
         products={Object.fromEntries(
-          products.map((p) => [p.slug, { name: p.name, color: accent(p.hue) }])
+          [...products, ...prototypes].map((p) => [p.slug, { name: p.name, color: accent(p.hue) }])
         )}
         categories={Object.fromEntries(getNotes().map((n) => [n.slug, n.category]))}
       />
