@@ -179,6 +179,20 @@ html.morph:has(.site)::view-transition-new(root) { animation:s-fadein .35s both;
 :where(.site) .next { display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; padding:clamp(34px,6vw,70px); margin-block:40px 90px; background:var(--pt); border-radius:28px; transition:scale .6s var(--e); overflow:hidden; } :where(.site) .next:hover { scale:.985; }
 :where(.site) .next b { display:block; font-size:clamp(2.4rem,5.6vw,4.8rem); font-weight:560; letter-spacing:-.06em; line-height:.95; color:var(--pd); }
 
+/* ───────── PROTOTYPES ───────── */
+:where(.site) .frame.real { aspect-ratio:auto; } :where(.site) .frame.real img { display:block; width:100%; height:auto; }
+:where(.site) .protos { margin-top:clamp(96px,14vh,160px); scroll-margin-top:100px; }
+:where(.site) .pgrid { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+:where(.site) .pcard { grid-column:span 2; display:flex; flex-direction:column; padding:10px; transition:box-shadow .5s var(--e), translate .5s var(--e); } :where(.site) .pcard:hover { box-shadow:var(--sh2); translate:0 -4px; }
+:where(.site) .pcard:nth-child(-n+2) { grid-column:span 3; }
+:where(.site) .pshot { background:var(--pt); border-radius:18px; padding:20px 20px 0; overflow:hidden; } :where(.site) .pshot .frame { border-bottom-left-radius:0; border-bottom-right-radius:0; }
+:where(.site) .ptxt { padding:18px 14px 14px; display:grid; gap:8px; } :where(.site) .ptxt p { color:var(--ink2); }
+:where(.site) .pnote { font-size:15px; color:var(--pd); background:var(--pt); border-radius:14px; padding:10px 16px; max-width:72ch; }
+:where(.site) .shotnote { margin-top:14px; text-align:center; }
+:where(.site) .tries { list-style:none; margin:0 0 28px; padding:0; } :where(.site) .tries li { display:grid; grid-template-columns:44px 1fr; align-items:baseline; padding-block:16px; border-bottom:1px solid var(--hair); font-size:clamp(1.05rem,1.35vw,1.25rem); } :where(.site) .tries li:first-child { padding-top:0; } :where(.site) .tries .mono { color:var(--pd); }
+:where(.site) .shots { display:grid; gap:34px; } :where(.site) .shots figure { margin:0; display:grid; gap:12px; }
+:where(.site) .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; } :where(.site) .pair .card { padding:24px; display:grid; gap:12px; align-content:start; } :where(.site) .pair b { font-weight:480; font-size:1.15rem; line-height:1.4; letter-spacing:-.02em; }
+
 /* ───────── ABOUT / NOTES / CONTACT ───────── */
 :where(.site) .two { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(30px,6vw,90px); align-items:start; }
 :where(.site) .portrait { display:block; width:100%; max-width:400px; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; border-radius:24px; background:var(--pt); position:sticky; top:100px; }
@@ -315,8 +329,10 @@ html.morph:has(.site)::view-transition-new(root) { animation:s-fadein .35s both;
   :where(.site) .proof { grid-template-columns:1fr 1fr; } :where(.site) .stat { padding:20px; }
   :where(.site) .row { grid-template-columns:1fr 40px; gap:6px 14px; } :where(.site) .row time { grid-column:1/-1; } :where(.site) .row small { grid-column:1; grid-row:3; } :where(.site) .row .go { grid-row:2; grid-column:2; }
   :where(.site) .meta { grid-template-columns:1fr 1fr; } :where(.site) .blk, :where(.site) .two { grid-template-columns:1fr; gap:10px; } :where(.site) .two { gap:28px; } :where(.site) .blk .label, :where(.site) .portrait { position:static; } :where(.site) .portrait { aspect-ratio:4/3; }
+  :where(.site) .pgrid { grid-template-columns:1fr 1fr; } :where(.site) .pcard:nth-child(n) { grid-column:auto; } :where(.site) .pcard:first-child { grid-column:1/-1; } :where(.site) .pair { grid-template-columns:1fr; }
   :where(.site) .run { grid-template-columns:1fr 1fr; row-gap:30px; } :where(.site) .run::before, :where(.site) .run-l { display:none; } :where(.site) .next { grid-template-columns:1fr; }
 }
+@media (max-width:560px) { :where(.site) .pgrid { grid-template-columns:1fr; } :where(.site) .pshot { padding:14px 14px 0; } }
 @media (prefers-reduced-motion:reduce) { .site .win .frame { transition:none; opacity:1; transform:none; } :where(.site) *, :where(.site) *::before, :where(.site) *::after, :root:has(.site)::view-transition-new(root) { animation:none !important; } }
 
 /* article blocks the design file does not draw */

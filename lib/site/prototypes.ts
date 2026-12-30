@@ -356,3 +356,6 @@ export function nextPrototype(slug: string): Prototype {
   const i = prototypes.findIndex((p) => p.slug === slug);
   return prototypes[(i + 1) % prototypes.length];
 }
+
+/** A kind read after a comma: "AI agents" keeps its capitals. */
+export const inSentence = (kind: string) => kind.charAt(0).toLowerCase() + kind.slice(1);

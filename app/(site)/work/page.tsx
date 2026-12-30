@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { getAllProjects } from '@/lib/projects';
 import SplitHeading from '@/components/site/SplitHeading';
+import PrototypeCards from '@/components/site/work/PrototypeCards';
 import WorkStack from '@/components/site/work/WorkStack';
 import { products } from '@/lib/site/showcase';
 
@@ -67,6 +68,7 @@ export default function WorkPage() {
           first interview to a product in use.
         </p>
         <WorkStack products={products} />
+        <PrototypeCards />
       </section>
     </>
   );
