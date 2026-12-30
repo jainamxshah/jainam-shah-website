@@ -192,6 +192,7 @@ html.morph:has(.site)::view-transition-new(root) { animation:s-fadein .35s both;
 :where(.site) .tries { list-style:none; margin:0 0 28px; padding:0; } :where(.site) .tries li { display:grid; grid-template-columns:44px 1fr; align-items:baseline; padding-block:16px; border-bottom:1px solid var(--hair); font-size:clamp(1.05rem,1.35vw,1.25rem); } :where(.site) .tries li:first-child { padding-top:0; } :where(.site) .tries .mono { color:var(--pd); }
 :where(.site) .shots { display:grid; gap:34px; } :where(.site) .shots figure { margin:0; display:grid; gap:12px; }
 :where(.site) .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; } :where(.site) .pair .card { padding:24px; display:grid; gap:12px; align-content:start; } :where(.site) .pair b { font-weight:480; font-size:1.15rem; line-height:1.4; letter-spacing:-.02em; }
+:where(.site) .pair .label, :where(.site) .shots .label { position:static; }
 
 /* ───────── ABOUT / NOTES / CONTACT ───────── */
 :where(.site) .two { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(30px,6vw,90px); align-items:start; }
