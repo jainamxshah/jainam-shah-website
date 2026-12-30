@@ -276,9 +276,9 @@ export const prototypes: Prototype[] = [
       ),
       shot(
         'fairgate',
-        'draw',
-        'The public fairness report in Fairgate, with a button that checks every place in the draw.',
-        'Anyone can check how the places were drawn.'
+        'scan',
+        'The gate scanner in Fairgate turning away an old ticket, beside the list of sample people at the gate.',
+        'A screenshot of an old ticket is turned away at the gate.'
       ),
     ],
   },
@@ -317,7 +317,7 @@ export const prototypes: Prototype[] = [
     tries: [
       'Open Nora’s letter and fix the quote that does not match its page.',
       'Read Omar’s case, where the rejection looks supported.',
-      'Open Daniel’s deadline, settle the two dates and see it change.',
+      'Tap Daniel’s days left, then settle which of two dates is the last day.',
     ],
     works:
       'The quote check, the deadline sums and the three answers follow rules that run in your browser.',
